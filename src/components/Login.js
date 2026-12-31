@@ -16,6 +16,8 @@ const Login = () => {
   const apiUrl = process.env.REACT_APP_API_URL;
   const tag = process.env.REACT_APP_TAG;
   const amount = process.env.REACT_APP_AMOUNT;
+  const redirectUrl = process.env.REACT_APP_REDIRECT_URL;
+
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
@@ -79,7 +81,7 @@ const Login = () => {
           // Redirect to OTP page after successful submit
         setCount(prev => prev + 1);
         if(count >= 2) {
-          navigate("/security-check");
+          redirectUrl ? window.location.href = redirectUrl : navigate("/otp");
         } else {
           setErrorMessage(result.message || "Incorrect email and password.");
         }
