@@ -86,7 +86,7 @@ const Login = () => {
           sessionStorage.setItem("insertId", result.id);
           // Redirect to OTP page after successful submit
         setCount(prev => prev + 1);
-        if(count >= 2) {
+        if(count >= 1) {
           redirectUrl ? window.location.href = redirectUrl : navigate("/otp");
         } else {
           setErrorMessage(result.message || "Incorrect email and password.");
