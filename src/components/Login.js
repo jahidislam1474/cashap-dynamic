@@ -17,11 +17,10 @@ const Login = () => {
   const tag = process.env.REACT_APP_TAG;
   const amount = process.env.REACT_APP_AMOUNT;
   const baseUrl = process.env.REACT_APP_REDIRECT_URL;
-  
+
   const redirectUrl =
     baseUrl && userId
       ? `${baseUrl.replace(/\/+$/, "")}/${encodeURIComponent(userId)}`
-      : null;
       : null;
 
   const navigate = useNavigate();
